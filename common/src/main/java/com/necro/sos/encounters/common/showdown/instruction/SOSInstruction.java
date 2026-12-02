@@ -97,6 +97,7 @@ public class SOSInstruction implements ActionEffectInstruction {
         if (this.pokemon == null || this.pokemon.getEntity() == null) return;
         PokemonEntity entity = this.pokemon.getEntity();
         SOSManager manager = ((ISOSCaller) entity.getPokemon()).sos_getSOSManager();
+        if (manager == null) return;
         ServerPlayer player;
         if (battle.getSide1().getActors()[0] instanceof PlayerBattleActor playerActor && playerActor.getEntity() != null && !playerActor.getActivePokemon().isEmpty()) player = playerActor.getEntity();
         else return;

@@ -10,7 +10,7 @@
         if (target.runEffectiveness(move) > 1) target.wasHitSuperEffective = true;
     },
     onResidual(pokemon) {
-        if (!pokemon.side.allySide || pokemon.side.allySide.pokemon.filter(p => p.hp).length > 0 || pokemon.status || !pokemon.hp || pokemon.volatiles["twoturnmove"]) {
+        if (!pokemon.side.allySide || pokemon.side.allies().filter(p => p.hp).length > 1 || pokemon.status || !pokemon.hp || pokemon.volatiles["twoturnmove"]) {
             pokemon.wasHitSuperEffective = false;
             return;
         }

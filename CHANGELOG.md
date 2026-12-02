@@ -1,2 +1,2 @@
-- Fixed battles hanging when attempting to end the same time as an SOS call attempt.
-- Updated default aspect blacklist with new raid boss aspect.
+- Updated for Asymmetric Battles API 1.5.2.
+- Added support for SOS calls for any multi-actor battle, including Horde battles.

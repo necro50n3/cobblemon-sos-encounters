@@ -65,6 +65,32 @@ shadowJar {
 }
 
 remapJar {
-    injectAccessWidener = true
+    atAccessWideners.add("${rootProject.archives_name}.accesswidener")
+
     input.set shadowJar.archiveFile
+    dependsOn shadowJar
+    archiveClassifier = null
+}
+
+jar {
+    archiveClassifier = "dev"
+}
+
+sourcesJar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    def commonSources = project(":common").sourcesJar
+    dependsOn commonSources
+    from commonSources.archiveFile.map { zipTree(it) }
+}
+
+sourceSets {
+    main {
+        resources.srcDir project(":common").file("src/main/resources")
+    }
+}
+
+components.java {
+    withVariantsFromConfiguration(project.configurations.shadowRuntimeElements) {
+        skip()
+    }
 }
