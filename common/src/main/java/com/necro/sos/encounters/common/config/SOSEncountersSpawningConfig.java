@@ -30,6 +30,9 @@ public class SOSEncountersSpawningConfig implements ConfigData {
     @Comment("A list of Pokémon aspects to blacklist from encounters.")
     public String[] aspects_blacklist = { "raid-boss" };
 
+    @Comment("A list of dimensions to disable encounters.")
+    public String[] dimension_blacklist = { "cobblemonraiddens:raid_dimension", "hyperspace_wormholes:hyperspace" };
+
     @Comment(
             """
             A list of SOS spawn overriders from Pokémon properties. Supports property strings such as "rattata alolan".

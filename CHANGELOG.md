@@ -1,2 +1,2 @@
-- Updated for Asymmetric Battles API 1.5.2.
-- Added support for SOS calls for any multi-actor battle, including Horde battles.
+- Added a dimension blacklist to prevent sos encounters from starting in certain dimensions.
+  - This also fixes the incompatibility with Cobblemon Hyperspace & Wormholes.

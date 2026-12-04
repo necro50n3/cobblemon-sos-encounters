@@ -7,6 +7,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.properties.AspectPropertyType;
 import com.necro.asymmetric.battles.common.util.PropertyExtractors;
 import com.necro.sos.encounters.common.SOSEncounters;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.*;
 
@@ -18,6 +19,7 @@ public class ConfigCache {
 
     private static final Map<String, List<PokemonProperties>> POKEMON_BLACKLIST = new HashMap<>();
     private static final Set<CustomPokemonProperty> ASPECT_BLACKLIST = new HashSet<>();
+    private static final Set<ResourceLocation> DIMENSION_BLACKLIST = new HashSet<>();
 
     public static void init() {
         if (!CALL_RATES.containsKey(0)) CALL_RATES.put(0, 0.0);
@@ -48,6 +50,10 @@ public class ConfigCache {
             .map(AspectPropertyType.INSTANCE::fromString)
             .toList()
         );
+        DIMENSION_BLACKLIST.addAll(Arrays.stream(SOSEncounters.CONFIG.SPAWNING.dimension_blacklist)
+            .map(ResourceLocation::parse)
+            .toList()
+        );
     }
 
     public static void onServerStarted() {
@@ -57,6 +63,7 @@ public class ConfigCache {
     public static boolean canSOS(PokemonEntity pokemonEntity) {
         if (isLabelBlacklisted(pokemonEntity)) return false;
         else if (isPropertyBlacklisted(pokemonEntity)) return false;
+        else if (isDimensionBlacklisted(pokemonEntity)) return false;
         else if (isAspectBlacklisted(pokemonEntity)) return false;
         FlagSpeciesFeature feature = pokemonEntity.getPokemon().getFeature("can_sos");
         return feature == null || feature.getEnabled();
@@ -92,5 +99,9 @@ public class ConfigCache {
 
     private static boolean isAspectBlacklisted(PokemonEntity pokemonEntity) {
         return ASPECT_BLACKLIST.stream().anyMatch(aspect -> aspect.matches(pokemonEntity));
+    }
+
+    private static boolean isDimensionBlacklisted(PokemonEntity pokemonEntity) {
+        return DIMENSION_BLACKLIST.contains(pokemonEntity.level().dimension().location());
     }
 }
