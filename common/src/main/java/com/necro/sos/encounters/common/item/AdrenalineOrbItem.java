@@ -9,6 +9,7 @@ import com.cobblemon.mod.common.battles.BagItemActionResponse;
 import com.cobblemon.mod.common.battles.BattleRegistry;
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.item.battle.BagItem;
+import com.necro.asymmetric.battles.common.battle.AsymmetricActorType;
 import com.necro.sos.encounters.common.util.SOSEncountersUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -47,7 +48,7 @@ public class AdrenalineOrbItem extends Item {
 
             @Override
             public boolean canUse(@NotNull ItemStack itemStack, @NotNull PokemonBattle battle, @NotNull BattlePokemon target) {
-                return SOSEncountersUtils.isSOSBattle(battle) && target.getActor().getType() == ActorType.WILD && target.getHealth() > 0;
+                return SOSEncountersUtils.isSOSBattle(battle) && (target.getActor().getType() == ActorType.WILD || target.getActor().getType() == AsymmetricActorType.DUMMY) && target.getHealth() > 0;
             }
 
             @Override

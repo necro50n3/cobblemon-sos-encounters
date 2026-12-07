@@ -1,2 +1,1 @@
-- Added a dimension blacklist to prevent sos encounters from starting in certain dimensions.
-  - This also fixes the incompatibility with Cobblemon Hyperspace & Wormholes.
+- Updated for Asymmetric Battles API 1.5.5.
