@@ -18,6 +18,9 @@ public class SOSEncountersSpawningConfig implements ConfigData {
         call_rates.put(200, 0.15);
     }
 
+    @Comment("The bonus multiplier to the spawn rate after a successful SOS call attempt")
+    public double spawn_multiplier = 4.0;
+
     @Comment("The default minimum and maximum level offset relative to the calling Pokémon")
     public SOSSettingsAdapter.LevelOffset default_level_offset = new SOSSettingsAdapter.LevelOffset(-5, 0);
 

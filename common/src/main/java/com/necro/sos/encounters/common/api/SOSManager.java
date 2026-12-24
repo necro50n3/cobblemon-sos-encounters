@@ -142,7 +142,7 @@ public class SOSManager {
     }
 
     public float multiplier() {
-        float multiplier = (float) SOSEncounters.CONFIG.CHAINING.call_multiplier;
+        float multiplier = (float) SOSEncounters.CONFIG.SPAWNING.spawn_multiplier;
         if (this.hasCalled) multiplier *= 1.5F;
         if (this.notAnswered) multiplier *= 3.0F;
         return multiplier;

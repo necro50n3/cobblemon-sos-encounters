@@ -35,9 +35,6 @@ public class SOSEncountersChainingConfig implements ConfigData {
     @Comment("The chance for Pokemon from SOS calls to have a matching nature if the player's Pokemon has Synchronize")
     public double synchronize_rate = 0.5;
 
-    @Comment("The bonus multiplier to the spawn rate after a successful SOS call attempt")
-    public double call_multiplier = 4.0;
-
     @Comment("Whether Pokemon from SOS battles give double EVs")
     public boolean ev_bonus = true;
 }
