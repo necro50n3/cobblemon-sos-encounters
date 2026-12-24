@@ -51,7 +51,6 @@ public class SOSManager {
 
     public SOSResult rollCall(ServerPlayer player, PokemonEntity pokemonEntity, float callMultiplier, float spawnChance) {
         double base = this.pool.baseCallRate(this.pokemon.getForm());
-        double spawnMultiplier = this.multiplier();
 
         SOSBattleRollEvent callEvent = new SOSBattleRollEvent(player, pokemonEntity, base * callMultiplier);
         SOSEvents.SOS_BATTLE_ROLL_CALL.emit(callEvent);
@@ -60,7 +59,7 @@ public class SOSManager {
             return SOSResult.NONE;
         }
         this.hasCalled = true;
-        SOSBattleRollEvent spawnEvent = new SOSBattleRollEvent(player, pokemonEntity, base * spawnChance * spawnMultiplier);
+        SOSBattleRollEvent spawnEvent = new SOSBattleRollEvent(player, pokemonEntity, base * spawnChance * this.multiplier());
         SOSEvents.SOS_BATTLE_ROLL_SPAWN.emit(spawnEvent);
         if (!spawnEvent.roll(this.random)) {
             this.notAnswered = true;
@@ -143,7 +142,7 @@ public class SOSManager {
     }
 
     public float multiplier() {
-        float multiplier = 1.0F;
+        float multiplier = (float) SOSEncounters.CONFIG.CHAINING.call_multiplier;
         if (this.hasCalled) multiplier *= 1.5F;
         if (this.notAnswered) multiplier *= 3.0F;
         return multiplier;

@@ -1,1 +1,2 @@
-- Updated for Asymmetric Battles API 1.5.5.
+- Fixed the spawning multiplier to spawn rates not being applied after a successful SOS call attempt.
+- Added a config option to modify the spawning multiplier.
